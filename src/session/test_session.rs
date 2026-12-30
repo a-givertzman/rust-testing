@@ -1,7 +1,3 @@
-use std::sync::atomic::{AtomicUsize, Ordering};
-
-
-static TCP_PORT_COUNTER: AtomicUsize = AtomicUsize::new(9000);
 
 ///
 /// TestSession::freeTcpPort() to get any free available TCP port
@@ -11,16 +7,12 @@ pub struct TestSession {}
 impl TestSession {
     ///
     /// Returns any free available TCP port as usize
-    pub fn free_tcp_port_int() -> usize {
-        let port = TCP_PORT_COUNTER.load(Ordering::SeqCst);
-        TCP_PORT_COUNTER.fetch_add(1, Ordering::SeqCst);
-        port
+    pub fn free_tcp_port_int(ip: impl AsRef<str>) -> usize {
+        std::net::TcpListener::bind(format!("{}:0", ip.as_ref())).unwrap().local_addr().unwrap().port() as usize
     }
     ///
     /// Returns any free available TCP port as &str
-    pub fn free_tcp_port_str() -> String {
-        let port = TCP_PORT_COUNTER.load(Ordering::SeqCst);
-        TCP_PORT_COUNTER.fetch_add(1, Ordering::SeqCst);
-        port.to_string()
+    pub fn free_tcp_port_str(ip: impl AsRef<str>) -> String {
+        std::net::TcpListener::bind(format!("{}:0", ip.as_ref())).unwrap().local_addr().unwrap().port().to_string()
     }
 }

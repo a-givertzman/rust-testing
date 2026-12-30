@@ -51,8 +51,7 @@ impl TestDuration {
                 }
                 if timer.elapsed() > duration {
                     log::error!("{}.run | Maximum test duration ({:?}) exceeded", dbg, duration);
-                    panic!("{}.run | Terminating...", dbg);
-                    // std::process::exit(70);   // SOFTWARE: ExitCode = 70
+                    std::process::exit(70);   // SOFTWARE: ExitCode = 70
                 }
             }
         })
